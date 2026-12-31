@@ -31,7 +31,6 @@ h2{font-size:1.5rem;margin:0 0 16px}
     <rect x="22" y="49" width="13" height="23" rx="6" fill="#1e3a8a" stroke="#4f7df0" stroke-width="2"/><rect x="85" y="49" width="13" height="23" rx="6" fill="#1e3a8a" stroke="#4f7df0" stroke-width="2"/>
     <path d="M29 70q2 14 22 13" fill="none" stroke="#2753c9" stroke-width="3"/><circle cx="52" cy="83" r="4" fill="#2753c9"/>
   </svg>
-  <div style="color:var(--blue);font-weight:700;letter-spacing:.2em">PLAYER 1</div>
   <h1>Halo, saya Gibran!</h1>
   <p style="color:var(--muted);margin:0">Pelajar kelas 1 SMP yang suka olahraga dan game.</p>
 </header>
@@ -54,9 +53,44 @@ h2{font-size:1.5rem;margin:0 0 16px}
   </div>
 </section>
 <section>
+  <h2>Tim favoritku</h2>
+  <div class="grid">
+    <div class="card"><span aria-hidden="true">⚽</span><strong>FC Barcelona</strong><br><small>Sepak bola</small></div>
+    <div class="card"><span aria-hidden="true">🏀</span><strong>Oklahoma City Thunder</strong><br><small>Basket NBA</small></div>
+  </div>
+</section>
+<section>
+  <h2>Momen seruku</h2>
+  <div class="card"><span aria-hidden="true" style="font-size:2.4rem">🏆</span><br><strong>Menang turnamen bareng teman</strong><br>Salah satu momen paling seru: main bersama teman-teman di turnamen, lalu menang!</div>
+</section>
+<section>
+  <h2>Fakta unik</h2>
+  <div class="grid">
+    <div class="card"><span aria-hidden="true">🍗</span><strong>Makanan favorit</strong><br><small>Ayam goreng</small></div>
+  </div>
+</section>
+<section>
+  <h2>Target 2027</h2>
+  <div class="grid">
+    <div class="card"><span aria-hidden="true">🎥</span><strong>Live streaming game</strong></div>
+    <div class="card"><span aria-hidden="true">🏀</span><strong>Menang MGMP basket</strong></div>
+  </div>
+</section>
+<section>
   <h2>Motoku</h2>
   <div class="card" style="text-align:center;font-size:1.6rem;font-weight:800;border-color:var(--purple)">Menghibur dan bahagia ✨</div>
 </section>
 </main>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(list=>list.forEach(e=>{
+    if(!e.isIntersecting)return;
+    io.unobserve(e.target);
+    e.target.style.opacity='';
+    e.target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:700,easing:'ease-out'});
+  }),{threshold:.15});
+  document.querySelectorAll('main section').forEach(s=>{s.style.opacity='0';io.observe(s)});
+}
+</script>
 </body>
 </html>
